@@ -1,0 +1,23 @@
+﻿# Maven
+target/
+.mvn/wrapper/maven-wrapper.jar
+
+# Runtime data
+data/*.json
+
+# Logs
+*.log
+logs/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak
