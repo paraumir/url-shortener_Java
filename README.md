@@ -57,3 +57,30 @@ mvn exec:java
 - `util` — генерация кодов и проверка URL.
 
 Проект покрыт модульными тестами.
+## Запуск через Docker
+
+Опубликованный Docker-образ доступен в GitHub Container Registry (GHCR).
+
+### Скачать образ
+
+Команда: docker pull ghcr.io/paraumir/url-shortener:1.0.0
+
+### Запустить контейнер
+
+Создать хранилище:
+docker volume create url-shortener-data
+
+Запустить приложение:
+docker run --rm -it -v url-shortener-data:/app/data ghcr.io/paraumir/url-shortener:1.0.0
+
+### Хранение данных
+
+Для хранения ссылок и пользовательских данных используется Docker Volume url-shortener-data. Данные сохраняются после завершения контейнера и доступны при повторном запуске.
+
+### Версии образа
+
+- latest — последняя опубликованная версия.
+- 1.0.0 — версия приложения.
+- sha-<commit> — образ, связанный с конкретным Git-коммитом.
+
+Образы автоматически собираются и публикуются через GitHub Actions в GitHub Container Registry при отправке изменений в ветку main.
